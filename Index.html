@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moja Walentynka? 💕</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+            padding: 10px; /* Dodatkowy padding na mobile */
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px 20px; /* Zmniejszony padding na mobile */
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 90vw; /* Responsywna szerokość na mobile */
+            width: 100%;
+            box-sizing: border-box;
+        }
+        h1 {
+            color: #e91e63;
+            font-size: clamp(1.8em, 5vw, 2.5em); /* Responsywny rozmiar czcionki */
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s ease-in-out infinite alternate;
+        }
+        @keyframes heartbeat {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+        p {
+            font-size: clamp(1em, 4vw, 1.2em);
+            margin-bottom: 30px;
+        }
+        .buttons {
+            display: flex;
+            flex-direction: column; /* Stack na mobile dla lepszego dotyku */
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        @media (min-width: 600px) {
+            .buttons {
+                flex-direction: row;
+                justify-content: space-around;
+            }
+        }
+        button {
+            padding: clamp(12px, 4vw, 15px) clamp(20px, 8vw, 30px); /* Responsywne paddingi */
+            font-size: clamp(1em, 4vw, 1.1em);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            min-height: 50px; /* Minimum dla łatwego dotyku na mobile */
+            touch-action: manipulation; /* Lepsza responsywność dotyku */
+        }
+        .tak {
+            background: #e91e63;
+            color: white;
+        }
+        .nie {
+            background: #ffcdd2;
+            color: #e91e63;
+        }
+        button:hover, button:active {
+            transform: scale(1.05); /* Lekki efekt na hover i tap */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .response {
+            margin-top: 20px;
+            font-size: clamp(1.2em, 5vw, 1.5em);
+            min-height: 100px;
+            display: none;
+        }
+        .serduszka {
+            color: #e91e63;
+            font-size: clamp(1.5em, 6vw, 2em);
+            animation: bounce 0.6s ease-in-out infinite alternate;
+        }
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+        .smutna {
+            color: #999;
+            font-size: clamp(1.2em, 5vw, 1.5em);
+        }
+        /* Deszcz serduszek dostosowany do mobile */
+        .heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: clamp(1.5em, 4vw, 2em);
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💕 Walentynki! 💕</h1>
+        <p>Czy chcesz zostać moją walentynką?</p>
+        <div class="buttons">
+            <button class="tak" onclick="odpowiedz('tak')">Tak! 💖</button>
+            <button class="nie" onclick="odpowiedz('nie')">Nie... 😔</button>
+        </div>
+        <div id="response" class="response"></div>
+    </div>
+
+    <script>
+        function odpowiedz(wybor) {
+            const response = document.getElementById('response');
+            response.style.display = 'block';
+            
+            if (wybor === 'tak') {
+                response.innerHTML = '<div class="serduszka">💖💖💖 Kocham Cię! Jesteś moją walentynką! 💖💖💖</div><p>Planujemy randkę? 🌹</p>';
+                response.style.color = '#e91e63';
+            } else {
+                response.innerHTML = '<div class="smutna">😢 Aww... Może zmienisz zdanie?</div><p>Przekonajmy Cię serduszkami! 💕💕</p>';
+                response.style.color = '#999';
+                // Deszcz serduszek
+                setTimeout(() => {
+                    for (let i = 0; i < 15; i++) { // Mniej na mobile, by nie spowalniać
+                        setTimeout(() => {
+                            const heart = document.createElement('div');
+                            heart.innerText = '💕';
+                            heart.className = 'heart';
+                            heart.style.left = Math.random() * 100 + 'vw';
+                            heart.style.top = '100vh';
+                            heart.style.animation = 'fall 3s linear forwards';
+                            document.body.appendChild(heart);
+                            setTimeout(() => heart.remove(), 3000);
+                        }, i * 200); // Wolniejszy interwał na mobile
+                    }
+                }, 500);
+            }
+            
+            // Ukryj przyciski po odpowiedzi
+            document.querySelector('.buttons').style.display = 'none';
+        }
+
+        // Animacja deszczu serduszek
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    top: 0;
+                    transform: rotate(360deg);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
